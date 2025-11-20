@@ -1,0 +1,25 @@
+<h1 class="mb-3">Find Listing by ID</h1>
+
+<form method="post" action="/airbnb/detail">
+  <label class="form-label">Listing _id</label>
+  <input type="text" name="id" class="form-control" required />
+  <button class="btn btn-primary mt-3" type="submit">Search</button>
+</form>
+
+{{#if error}}
+<p class="text-danger mt-3">{{error}}</p>
+{{/if}}
+
+{{#if listing}}
+<div class="card mt-4">
+  <div class="card-body">
+    <h5>{{listing.title}}</h5>
+    <p>
+      <strong>City:</strong> {{listing.city}} <br />
+      <strong>Price:</strong> {{listing.price}} <br />
+      <strong>Bedrooms:</strong> {{listing.bedrooms}} <br />
+      <strong>ID:</strong> <code>{{listing._id}}</code>
+    </p>
+  </div>
+</div>
+{{/if}}

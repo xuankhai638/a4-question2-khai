@@ -1,0 +1,28 @@
+<h1 class="mb-3">Add Airbnb Listing</h1>
+
+<form method="post" action="/airbnb/add" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Title</label>
+    <input type="text" name="title" class="form-control" required />
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label">City</label>
+    <input type="text" name="city" class="form-control" />
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label">Price</label>
+    <input type="number" name="price" class="form-control" required />
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label">Bedrooms</label>
+    <input type="number" name="bedrooms" class="form-control" />
+  </div>
+
+  <div class="col-md-12">
+    <button class="btn btn-success" type="submit">Create</button>
+    <a href="/airbnb" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>

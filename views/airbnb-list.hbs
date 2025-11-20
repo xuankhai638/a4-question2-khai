@@ -1,0 +1,61 @@
+<h1 class="mb-3">Airbnb Listings</h1>
+
+<form class="row g-3 mb-4" method="get" action="/airbnb">
+  <div class="col-md-3">
+    <label class="form-label">City</label>
+    <input type="text" name="city" class="form-control" value="{{city}}" />
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label">Min Price</label>
+    <input type="number" name="minPrice" class="form-control" value="{{minPrice}}" />
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label">Max Price</label>
+    <input type="number" name="maxPrice" class="form-control" value="{{maxPrice}}" />
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label">Min Bedrooms</label>
+    <input type="number" name="minBeds" class="form-control" value="{{minBeds}}" />
+  </div>
+
+  <div class="col-md-3 mt-3">
+    <label class="form-label">Max Bedrooms</label>
+    <input type="number" name="maxBeds" class="form-control" value="{{maxBeds}}" />
+  </div>
+
+  <div class="col-md-9 d-flex align-items-end mt-3">
+    <button class="btn btn-primary me-2" type="submit">Filter</button>
+    <a href="/airbnb" class="btn btn-secondary">Clear</a>
+  </div>
+</form>
+
+<table class="table table-bordered table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>Title</th>
+      <th>City</th>
+      <th>Price</th>
+      <th>Bedrooms</th>
+      <th>_id / Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each listings}}
+    <tr>
+      <td>{{this.title}}</td>
+      <td>{{this.city}}</td>
+      <td>{{this.price}}</td>
+      <td>{{this.bedrooms}}</td>
+      <td>
+        <code>{{this._id}}</code><br />
+        <a href="/airbnb/edit/{{this._id}}" class="btn btn-sm btn-outline-primary mt-1">Edit</a>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+<p class="text-muted">Showing {{listings.length}} listing(s).</p>
